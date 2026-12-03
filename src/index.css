@@ -1,8 +1,16 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
 
-/* NEOTERRA — Sovereign dark. Industrial, minimal, no RGB. */
+/* Schriften gebündelt (OFL, siehe /fonts/OFL-*.txt) – kein Google-Fonts-CDN */
+@font-face { font-family: "Inter"; src: url("/fonts/Inter-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter-SemiBold.otf") format("opentype"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/JetBrainsMono-SemiBold.ttf") format("truetype"); font-weight: 600 700; font-display: swap; }
+
+/* PhuOS Brand Kit v1 (aus NEOTERRA) — Boot Black, Gold sparsam, keine Glows/Verläufe/Schatten. */
 @theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
   /* Backgrounds — Elevation-Stufen */
   --color-bg: #0b0e14;
   --color-surface: #121826;
@@ -15,23 +23,24 @@
   --color-muted: #aab2c5;
   --color-subtle: #6b7280;
 
-  /* Akzent — Gold */
+  /* Akzent — Signal Gold (sparsam). Ehemals helleres/dunkleres Gold → einheitlich. */
   --color-ok: #d6a419;
-  --color-ok-bright: #f0b90b;
-  --color-ok-dim: #a07810;
+  --color-ok-bright: #d6a419;
+  --color-ok-dim: #785900;
 
   /* Funktional */
-  --color-success: #43a047;
+  --color-success: #26a69a; /* Ready Teal – Status immer mit Text */
   --color-danger: #c53030;
   --color-danger-dim: #8f1d2c;
   --color-pop: #26a69a;
-  --color-info: #2979cc;
+  --color-info: #aab2c5; /* Muted Slate – kein Blau im Brandkit */
 
-  /* Tiefe */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.03);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.03);
-  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
-  --shadow-glow: 0 0 24px rgba(214, 164, 25, 0.18);
+  /* Tiefe: Brandkit verbietet Schatten/Glows – Trennung nur über Flächen + Border */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-glow: none;
 }
 
 @layer base {
@@ -39,12 +48,7 @@
     height: 100%
   }
   body {
-    @apply bg-bg text-fg;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(214, 164, 25, 0.07), transparent),
-      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(38, 166, 154, 0.05), transparent);
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    @apply bg-bg text-fg font-sans;
   }
   ::selection {
     background: var(--color-ok);
@@ -62,14 +66,6 @@
   }
 }
 
-@keyframes progressGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 4px #22c55e60);
-  }
-  50% {
-    filter: drop-shadow(0 0 10px #22c55e90);
-  }
-}
 @keyframes bar1 {
   0%, 100% { height: 20%; opacity: 0.8; }
   50% { height: 90%; opacity: 1; }

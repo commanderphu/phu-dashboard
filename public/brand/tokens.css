@@ -1,0 +1,11 @@
+:root {
+  --phuos-bg: #0b0e14;
+  --phuos-surface: #121826;
+  --phuos-border: #1f2638;
+  --phuos-text: #e6e9ef;
+  --phuos-muted: #aab2c5;
+  --phuos-accent: #d6a419;
+  --phuos-status: #26a69a;
+  --phuos-sans: Inter, system-ui, sans-serif;
+  --phuos-mono: "JetBrains Mono", monospace;
+}
