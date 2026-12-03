@@ -69,6 +69,12 @@ const STATE_DEFAULTS: Record<WidgetState, { icon: React.ReactNode; text: string 
   forbidden: { icon: <Lock className="h-4 w-4" />, text: "Keine Berechtigung." },
 };
 
+/** Statuslabel im Terminal-Stil (Brand Kit v1) – nur für Zustände, die Aufmerksamkeit brauchen. */
+const STATE_TAG: Partial<Record<WidgetState, string>> = {
+  offline: "[ OFFLINE ]",
+  forbidden: "[ LOCKED ]",
+};
+
 /** Neu rendern im Minutentakt, damit „vor X min" mitläuft. */
 function useMinuteTick(active: boolean) {
   const [, setTick] = useState(0);
@@ -208,6 +214,7 @@ export function WidgetCard({
               role={state === "loading" ? "status" : undefined}
             >
               {STATE_DEFAULTS[state].icon}
+              {STATE_TAG[state] && <span className="font-mono text-xs">{STATE_TAG[state]}</span>}
               {stateMessage ?? STATE_DEFAULTS[state].text}
             </p>
           ) : (
