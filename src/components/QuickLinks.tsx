@@ -1,8 +1,21 @@
+import { homeAssistantLink, musicAssistantLink, workmateLink } from "@/lib/appLinks";
+
 export function QuickLinks() {
-  const links = [
+  // Workmate öffnet auf Android direkt die App (intent://, Fallback Web) —
+  // App-Links dürfen nicht in einem neuen Tab landen, sonst bleibt Chrome hängen.
+  const workmate = workmateLink();
+  const ha = homeAssistantLink();
+  const ma = musicAssistantLink();
+
+  const links: { name: string; url: string; app?: boolean }[] = [
+    // Jellyfin entfernt (20.11.2026): lief nirgends mehr, Domain ohne DNS.
+    { name: "Workmate", url: workmate.href, app: workmate.isApp },
+    { name: "Home Assistant", url: ha.href, app: ha.isApp },
+    { name: "Paperless", url: "https://office.phudevelopement.xyz" },
+    { name: "Navidrome", url: "https://music.intern.phudevelopement.xyz" },
+    { name: "Music Assistant", url: ma.href, app: ma.isApp },
     { name: "Wiki", url: "https://wiki.phudevelopement.xyz" },
-    { name: "Jellyfin", url: "https://jellyfin.phudevelopement.xyz" },
-    { name: "Home Assistant", url: "https://home.phudevelopement.xyz" },
+    { name: "Forgejo", url: "https://git.phudevelopement.xyz" },
     { name: "GitHub", url: "https://github.com/commanderphu" },
   ];
   return (
@@ -11,7 +24,7 @@ export function QuickLinks() {
         <li key={x.name}>
           <a
             href={x.url}
-            target="_blank"
+            target={x.app ? undefined : "_blank"}
             rel="noreferrer"
             className="group flex items-center justify-between rounded-xl border border-border bg-surface px-3 py-2 hover:border-ok/50"
           >
