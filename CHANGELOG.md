@@ -34,6 +34,7 @@ Grobe Stichpunkte, noch nicht beschlossen. Reihenfolge = Vorschlag.
 ## [Unreleased]
 
 ### Neu
+- **Tankbeleg erfassen** in der Kachel „Dienstwagen“ (PhuOS Phase 2, Paket 4, Teil 2): Foto aufnehmen → Paperless-OCR → Vorschlag prüfen und korrigieren → Speichern. km-Stand wird getippt. Prüfungen und Hinweise (Lücke über 750 km, Doppelte) kommen vom api-hub — `useFuelReceipt`, `FuelReceiptForm`
 - **Kachel „Dienstwagen“** auf `/arbeit` (PhuOS Phase 2, Paket 4, lesender Teil): letzter km-Stand, Ölwechsel (überfällig/Rest), Verbrauch, fehlende Tankbelege und Lücken über 750 km — `useVehicle` über `/work/vehicle`
 - **Kachel „Arbeitszeit“** auf `/arbeit` (PhuOS Phase 2, Paket 5): Woche mit Haus ab / an, Pause, netto je Tag, Summe und Saldo zu 40 h; Lücken im Verlauf werden markiert — `useHours` über `/work/hours` mit Keycloak-Token
 - **Seite „Arbeit“** (`/arbeit`, Dock-Symbol Aktentasche) — Modulansicht für den Außendienst (PhuOS Phase 2)
