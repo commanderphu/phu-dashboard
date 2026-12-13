@@ -3,12 +3,13 @@
 import { WidgetCard } from "@/ui/WidgetCard";
 import type { WidgetState } from "@/ui/WidgetCard";
 import { useVehicle } from "@/hooks/useVehicle";
+import { FuelReceiptForm } from "@/components/widgets/FuelReceiptForm";
 
 const km = (n?: number) => (n == null ? "–" : `${n.toLocaleString("de-DE")} km`);
 const date = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
 
 export function VehicleWidget() {
-  const { data, loading, error, updatedAt } = useVehicle();
+  const { data, loading, error, updatedAt, refetch } = useVehicle();
 
   let state: WidgetState | undefined;
   if (error) state = "offline";
@@ -81,6 +82,8 @@ export function VehicleWidget() {
               </ul>
             </div>
           )}
+
+          <FuelReceiptForm onSaved={() => void refetch()} />
         </>
       )}
     </WidgetCard>
