@@ -34,6 +34,7 @@ Grobe Stichpunkte, noch nicht beschlossen. Reihenfolge = Vorschlag.
 ## [Unreleased]
 
 ### Neu
+- **Kachel „Arbeitszeit“** auf `/arbeit` (PhuOS Phase 2, Paket 5): Woche mit Haus ab / an, Pause, netto je Tag, Summe und Saldo zu 40 h; Lücken im Verlauf werden markiert — `useHours` über `/work/hours` mit Keycloak-Token
 - **Seite „Arbeit“** (`/arbeit`, Dock-Symbol Aktentasche) — Modulansicht für den Außendienst (PhuOS Phase 2)
 - **Kachel „Einsatz“** (Einsatz-Stoppuhr): Call/Kunde, vier große Knöpfe Angekommen / Am Gerät / Ende / Abfahrt (der nächste sinnvolle ist hervorgehoben), „vor Ort seit …“, Tagesliste mit Löschen, Summen am Gerät / vor Ort — `useStopwatch` über `/work/stopwatch` mit Keycloak-Token
 
