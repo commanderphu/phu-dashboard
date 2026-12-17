@@ -106,7 +106,11 @@ export function Overview({ weather }: { weather: Weather }) {
             <iframe
               title="Abfahrtsmonitor"
               src="https://www.vrs.de/partner/vrm/am/s/e6087ad7816bbab8613bc1fd962b4174"
-              className="h-full w-full"
+              // Das VRS-Widget ist weiß und lässt sich von außen nicht umfärben:
+              // Invertieren + Farbton zurückdrehen passt es ans dunkle Design an. Die
+            // schwarze Kopfzeile würde dabei weiß, deshalb wird sie nach oben
+            // aus dem Ausschnitt geschoben (43 px).
+              className="-mt-[43px] h-[calc(100%+43px)] w-full [filter:invert(0.92)_hue-rotate(180deg)]"
             />
           </div>
         </WidgetCard>
