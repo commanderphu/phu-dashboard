@@ -83,7 +83,7 @@ export function MorningSummaryWidget() {
 
           <Row icon={<CalendarClock className="h-4 w-4" />} label="Nächster Termin">
             {data.nextEvent ? (
-              <span className="block truncate" title={data.nextEvent.title}>
+              <span className="line-clamp-3 sm:line-clamp-2" title={data.nextEvent.title}>
                 <span className="font-mono text-xs text-ok">{uhr(data.nextEvent.start)}</span>{" "}
                 {data.nextEvent.title}
               </span>
@@ -91,19 +91,19 @@ export function MorningSummaryWidget() {
               <span className="text-muted">Heute keine mehr</span>
             )}
             {data.allDay.length > 0 && (
-              <span className="block truncate text-xs text-muted">ganztägig: {data.allDay.join(", ")}</span>
+              <span className="line-clamp-2 text-xs text-muted">ganztägig: {data.allDay.join(", ")}</span>
             )}
           </Row>
 
           <Row icon={<CheckSquare className="h-4 w-4" />} label="Aufgabe">
             {data.task ? (
-              <span className="block truncate" title={data.task.title}>
+              <span className="line-clamp-4 sm:line-clamp-2" title={data.task.title}>
                 {data.task.urgent && <span className="text-danger">● </span>}
                 {data.task.title}
                 {data.task.more > 0 && <span className="text-muted"> (+{data.task.more})</span>}
               </span>
             ) : data.upcomingTask ? (
-              <span className="block truncate" title={data.upcomingTask.title}>
+              <span className="line-clamp-4 sm:line-clamp-2" title={data.upcomingTask.title}>
                 <span className="text-muted">heute nichts · als Nächstes {data.upcomingTask.dueDate ? tag(data.upcomingTask.dueDate) : ""}: </span>
                 {data.upcomingTask.title}
               </span>
@@ -114,7 +114,7 @@ export function MorningSummaryWidget() {
 
           <Row icon={<StickyNote className="h-4 w-4" />} label="Offener Punkt">
             {data.notice ? (
-              <span className="line-clamp-2" title={`${data.notice.text} — ${data.notice.file}`}>
+              <span className="line-clamp-6 sm:line-clamp-2" title={`${data.notice.text} — ${data.notice.file}`}>
                 {data.notice.text}
               </span>
             ) : (
@@ -137,7 +137,7 @@ export function MorningSummaryWidget() {
         <button
           type="button"
           onClick={refetch}
-          className="mt-1 self-start text-[11px] text-subtle underline-offset-2 hover:text-fg hover:underline"
+          className="mt-1 inline-flex min-h-11 items-center self-start text-[11px] text-subtle underline-offset-2 hover:text-fg hover:underline sm:min-h-0"
         >
           jetzt aktualisieren
         </button>
