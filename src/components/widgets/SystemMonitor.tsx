@@ -15,10 +15,10 @@ export function SystemMonitor() {
   const { data, loading, error, refetch } = useSystemInfo(30_000);
 
   return (
-    <WidgetCard title="System Monitor" hint={data?.host} className="relative">
+    <WidgetCard title="System Monitor" hint={data?.host} className="relative [&>div:first-child]:pr-12">
       <button
         onClick={refetch}
-        className="absolute top-4 right-4 text-muted hover:text-fg transition-colors"
+        className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors hover:text-fg"
         aria-label="Neu laden"
       >
         <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin text-ok" : ""}`} />

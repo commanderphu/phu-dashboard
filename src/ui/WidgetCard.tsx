@@ -86,7 +86,7 @@ function useMinuteTick(active: boolean) {
 }
 
 const ACTION_BASE =
-  "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ok";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:min-h-0 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ok";
 
 function ActionButton({ action, primary }: { action: WidgetAction; primary: boolean }) {
   const style = primary
