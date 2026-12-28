@@ -1,6 +1,6 @@
 // Tankbeleg erfassen (PhuOS Phase 2, Paket 4, Teil 2): Foto → Paperless-OCR → Vorschlag prüfen → speichern.
 // Das Formular ist die Rückfrage: gespeichert wird erst nach „Speichern“.
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Camera, Loader2 } from "lucide-react";
 import { useFuelReceipt, type FuelForm } from "@/hooks/useFuelReceipt";
 
@@ -21,6 +21,19 @@ const input =
 export function FuelReceiptForm({ onSaved }: { onSaved: () => void }) {
   const { phase, draft, form, setForm, error, hinweise, upload, save, reset } = useFuelReceipt(onSaved);
   const fileRef = useRef<HTMLInputElement>(null);
+  // Rückfrage vor dem Upload: das Foto geht in Paperless, bevor man die Werte prüft
+  // (und bleibt dort auch nach „Verwerfen“). Deshalb erst Vorschau, dann ablegen.
+  const [pending, setPending] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!pending || !pending.type.startsWith("image/")) {
+      setPreviewUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(pending);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [pending]);
   const unsicher = new Set(draft?.suggestion.unsicher ?? []);
 
   return (
@@ -33,12 +46,45 @@ export function FuelReceiptForm({ onSaved }: { onSaved: () => void }) {
         className="hidden"
         onChange={(e) => {
           const f = e.target.files?.[0];
-          if (f) void upload(f);
+          if (f) setPending(f);
           e.target.value = "";
         }}
       />
 
-      {(phase === "idle" || phase === "uploading") && (
+      {pending && phase === "idle" && (
+        <div className="space-y-2" role="group" aria-label="Beleg in Paperless ablegen">
+          <p className="text-sm font-semibold text-fg">Beleg in Paperless ablegen?</p>
+          {previewUrl && (
+            <img src={previewUrl} alt="Vorschau des Tankbelegs" className="max-h-64 w-full rounded-lg border border-border object-contain" />
+          )}
+          <p className="text-xs text-muted">
+            {pending.name || "beleg"} · {(pending.size / 1024).toFixed(0)} kB. Die Datei wird in Paperless gespeichert und per OCR gelesen.
+            Sie bleibt dort auch, wenn du die Werte danach verwirfst.
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const f = pending;
+                setPending(null);
+                void upload(f);
+              }}
+              className="min-h-12 flex-1 rounded-xl bg-ok/20 px-4 py-3 text-sm font-semibold text-ok hover:bg-ok/30"
+            >
+              In Paperless ablegen
+            </button>
+            <button
+              type="button"
+              onClick={() => setPending(null)}
+              className="min-h-12 rounded-xl border border-border px-4 py-3 text-sm text-muted hover:text-fg"
+            >
+              Abbrechen
+            </button>
+          </div>
+        </div>
+      )}
+
+      {!pending && (phase === "idle" || phase === "uploading") && (
         <button
           type="button"
           disabled={phase === "uploading"}
